@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Itim&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Monomaniac+One&family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+    @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Itim&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Monomaniac+One&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+  </style>
+  <title>cv3</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #001b61;
+    }
+
+    .header-section {
+      background-color: #000a33;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      /* ซ้าย-ขวา */
+      align-items: center;
+      font-family: Bebas Neue;
+    }
+
+    /* โลโก้ */
+    .logo a {
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    /* เมนูด้านขวา */
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 16px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #8ab4f8;
+    }
+
+    /* Content Section */
+    .content-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      margin: 50px 50px;
+    }
+
+    .box1 {
+      max-width: 50%;
+    }
+
+    /* ข้อความฝั่งซ้าย */
+    .box1 h1 {
+      font-size: 100px;
+      font-weight: 800;
+      color: #ffffff;
+      font-family: Bebas Neue;
+    }
+
+    .box1 p {
+
+      margin-top: 15px;
+      font-size: 16px;
+      color: #dcdcdc;
+      line-height: 1.6;
+      font-family: Prompt;
+    }
+
+    /* กล่องรวมปุ่ม */
+    .btn {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    /* ปุ่มหลัก */
+    .btn-main {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      padding: 12px 25px;
+      border-radius: 25px;
+      background: #7A99E9;
+      transition: 0.3s;
+    }
+
+    .btn-main:hover {
+      background: linear-gradient(90deg, #2a4adf, #4a6cf7);
+    }
+
+    /* ปุ่มไอคอน Social */
+    .btn i {
+      font-size: 16px;
+      color: #fff;
+      background-color: #333;
+      padding: 12px;
+      border-radius: 50%;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn i:hover {
+      background-color: #4a6cf7;
+    }
+
+    /* รูปภาพด้านขวา */
+    .img-section img {
+      width: 300px;
+      border-radius: 20px;
+      object-fit: cover;
+    }
+
+    /* --------------------------------------------------------- */
+    .header-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      /* ซ้ายแคบกว่า ขวากว้างกว่า */
+      align-items: start;
+      gap: 40px;
+      padding: 60px 80px;
+    }
+
+    /* กล่องซ้าย (ABOUT ME) */
+    .text-box1 h1 {
+      font-family: Bebas Neue;
+      font-size: 90px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    /* กล่องขวา (ข้อความยาว + ปุ่ม) */
+
+    .text-box2 {
+      max-width: 600px;
+      transform: translateX(40px);
+    }
+
+    .text-box2 h3 {
+      font-family: Prompt;
+      font-size: 26px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .text-box2 h3 a:hover {
+      background-color: #4a6cf7;
+    }
+
+    .text-box2 p {
+      font-family: Prompt;
+      font-size: 20px;
+      color: #dcdcdc;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* ปุ่ม */
+    .btn {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .btn-main {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      padding: 12px 25px;
+      border-radius: 25px;
+      background: linear-gradient(90deg, #4a6cf7, #2a4adf);
+      transition: 0.3s;
+      font-family: Bebas Neue;
+    }
+
+    .btn-main:hover {
+      background: linear-gradient(90deg, #2a4adf, #4a6cf7);
+    }
+
+    .socail-btn i {
+      font-size: 16px;
+      color: #fff;
+      background-color: #333;
+      padding: 12px;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    .socail-btn i:hover {
+      background-color: #4a6cf7;
+    }
+
+    .img-section {
+      grid-column: span 2;
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .img-section img {
+      width: 90%;
+      max-width: 1280px;
+      border-radius: 20px;
+      object-fit: cover;
+      margin-bottom: 2rem;
+    }
+
+    /* ------------------------------------------------------------------------- */
+    .content3 {
+      color: white;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 80px 80px;
+    }
+
+    .text-box3 h1 {
+      font-family: Bebas Neue;
+      font-size: 90px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .text-box4 {
+      max-width: 600px;
+    }
+
+    .text-box4 p {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .group-box1 {
+      margin-top: 20px;
+      font-family: Bebas Neue;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn1 {
+      display: inline-block;
+      padding: 10px 25px;
+      border: 1px solid white;
+      border-radius: 25px;
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .btn1:hover {
+      background-color: white;
+      color: #000c52;
+    }
+
+    /* ---------------------------------------------------------- */
+    .content4 {
+      color: white;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 50px 80px;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .text-box5 h1 {
+      font-family: Bebas Neue;
+      font-size: 90px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .text-box4 {
+      max-width: 650px;
+      margin-bottom: 70px;
+      position: relative;
+
+
+    }
+
+    .text-box4 h6 {
+      font-family: Prompt;
+      font-size: 26px;
+      font-weight: 600;
+      margin: 0 0 5px 0;
+      color: white;
+    }
+
+    .text-box4 p {
+      font-family: Prompt;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 5px 0;
+      color: #ddd;
+    }
+
+    .text-box6 {
+      max-width: 650px;
+      margin-bottom: 40px;
+      margin-top: 30px;
+      position: relative;
+
+    }
+
+    .text-box6 h6 {
+      font-family: Prompt;
+      font-size: 26px;
+      font-weight: 600;
+      margin: 0 0 5px 0;
+      color: white;
+    }
+
+    .text-box6 p {
+      font-family: Prompt;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 5px 0;
+      color: #ddd;
+    }
+
+    .date1 {
+      position: absolute;
+      right: 0;
+      top: 0;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    /* ----------------------------------------------------------------------------- */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 50px 80px;
+      border: 2px solid #4da6ff;
+      /* กรอบสีน้ำเงิน */
+      border-radius: 5px;
+      gap: 50px;
+    }
+
+    .contact-left {
+      flex: 1;
+    }
+
+    .contact-left h1 {
+      font-family: Bebas Neue;
+      font-size: 90px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    .contact-left p {
+      margin: 5px 0;
+      font-size: 14px;
+      font-family: Prompt;
+      color: #ffffff;
+    }
+
+    .contact-left a {
+      color: inherit;
+      text-decoration: underline;
+      font-family: Prompt;
+      color: #ffffff;
+    }
+
+    .social-icons {
+      color: #4da6ff;
+      margin-top: 20px;
+    }
+
+    .social-icons a {
+      font-size: 22px;
+      margin-right: 15px;
+      color: inherit;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #00ff9d;
+    }
+
+    .contact-right form {
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 450px;
+      /* จำกัดความกว้างของฟอร์ม */
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input,
+    textarea {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .btn-submit {
+      align-self: flex-start;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 20px;
+      background-color: #4da6ff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .btn-submit:hover {
+      background-color: #0066cc;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- header -->
+  <div class="header-section">
+    <div class="logo">
+      <a href="#">Peerapol Thuphoom</a>
+    </div>
+    <div class="navbar">
+      <a href="#">Work</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+
+  <!-- content -->
+  <div class="content-section">
+    <div class="box1">
+      <h1>HI, I AM</h1>
+      <h1>Peerapol P.</h1>
+      <p>นักพัฒนาเว็บไซต์ฝั่งฟรอนท์เอนด์จากประเทศไทย</p>
+      <p>ที่มีความหลงใหลในการสร้าง เว็บไซต์ที่เข้าถึงได้และเป็นมิตรกับผู้ใช้</p>
+
+      <!-- btn -->
+      <div class="btn">
+        <a href="#" class="btn-main">Contact Me .</a>
+        <a href="#"><i class="fa-brands fa-linkedin-in "></i></a>
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+      </div>
+    </div>
+    <!-- img (รูปแรก) -->
+    <div class="img-section-top">
+      <img src="./image/image1.png" alt="" />
+    </div>
+  </div>
+  </div>
+  <hr>
+  <!-- ...................................................................... -->
+  <div class="header-box">
+    <div class="text-box1">
+      <a href="#">
+        <h1>ABOUT ME</h1>
+      </a>
+    </div>
+    <div class="text-box2">
+      <h3>
+        ผมเป็นนักพัฒนาเว็บไซต์ฝั่งฟรอนท์เอนด์ที่ทำงานอยู่ในกรุงเทพฯ
+        กำลังมองหาโอกาสที่น่าตื่นเต้น ในการทำงานมีพื้นฐานการศึกษาด้าน
+        วิศวกรรมซอฟต์แวร์
+      </h3>
+      <p>
+        ชอบให้ความสำคัญกับการเข้าถึง (accessibility) เมื่อพัฒนาเว็บไซต์
+        มีความกระตือรือร้นและอยากรู้ อยากเห็นเกี่ยวกับการแก้ปัญหาต่างๆ
+        ปัจจุบันกำลังศึกษาเรียนรู้เกี่ยวกับ React.js และการออกแบบ
+        เว็บไซต์เล็กน้อยเมื่อไม่ได้เขียนโปรแกรม ดิฉัน/ผมชอบเล่นฟุตบอล ถ่ายภาพ
+        และเล่นเกม FIFA, Diablo กำลังเรียนรู้เพิ่มเติมเพื่อพัฒนาทักษะอยู่เสมอ
+      </p>
+      <!-- btn -->
+      <div class="btn">
+        <a href="#" class="btn-main">Contact Me .</a>
+        <a href="#" class="socail-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" class="socail-btn"><i class="fa-brands fa-github"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="img-section">
+    <img src="./image/image2.png" alt="" />
+  </div>
+  <hr>
+  <!-- ------------------------------------------------------------------------------ -->
+  <div class="content3">
+    <div class="text-box3">
+      <h1>MY CAPABILTIES</h1>
+    </div>
+    <div class="text-box4">
+      <p>ผมมองหาโอกาสในการเพิ่มทักษะใหม่ๆ อยู่เสมอ ทั้งการพัฒนาฟรอนท์เอนด์ แบล็กเอนต์ การ ออกแบบ UX/UI ฐานข้อมูล </p>
+
+      <div class="group-box1">
+        <a href="#" class="btn1">HTML</a>
+        <a href="#" class="btn1">CSS</a>
+        <a href="#" class="btn1">JAVASCRIPT</a>
+        <a href="#" class="btn1">FLUTTER</a>
+        <a href="#" class="btn1">DART</a>
+        <a href="#" class="btn1">loT</a>
+        <a href="#" class="btn1">REACT</a>
+        <a href="#" class="btn1">DATABASE</a>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <!-- --------------------------------------------------------------------------- -->
+  <div class="content4">
+    <div class="text-box5">
+      <h1>My Experience</h1>
+    </div>
+    <div class="text-box4">
+      <h6>Freelance Developer</h6>
+      <p class="date1">Nov 2023 — Present </p>
+      <p> พัฒนาและปรับปรุงส่วนติดต่อผู้ใช้สำหรับเว็บแอปพลิเคชันโดยใช้ React.js ทำงานร่วมกับทีม ออกแบบ UX/UI
+        เพื่อสร้างประสบการณ์ผู้ใช้ที่น่าประทับใจปรับปรุงความเร็วในการโหลด
+        เว็บไซต์ด้วยเทคนิคการเพิ่มประสิทธิภาพต่างๆร่วมพัฒนาและดูแลไลบรารีคอมโพเนนต์ภายใน องค์กร </p>
+
+      <div class="text-box6">
+        <h6>Front-End Intern</h6>
+        <p class="date1">Sep 2023 — Nov 2023 </p>
+        <p> พัฒนาเว็บไซต์ลูกค้าโดยใช้ HTML, CSS และ JavaScript
+          ช่วยปรับปรุงการเข้าถึง (Accessibility) ของเว็บไซต์ให้สอดคล้องกับมาตรฐาน WCAG
+          ทำงานร่วมกับทีมแบ็คเอนด์เพื่อเชื่อมต่อ API </p>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <!-- ----------------------------------------------------------------------------------- -->
+  <div class="contact-container">
+    <div class="contact-left">
+      <h1>LET'S CONNECT</h1>
+      <p>Say hello at <a href="#">chanintornc@sau.ac.th</a></p>
+      <p>For more info, here's my <a href="#">resume</a></p>
+
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <form>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email">
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+
+        <button type="submit" class="btn-submit">SUBMIT</button>
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>
